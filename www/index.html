@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#060b1f"><title>لودو الجمعة</title>
+<style>
+:root{--bg:#060b1f;--blue:#2f6bff;--blue2:#1b3fb8;--red:#ff3b4e;--red2:#c4162a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--muted:#9fb0d9;--gold:#ffc83d}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:#fff;overflow:hidden;font-family:'Segoe UI',Tahoma,'Noto Sans Arabic',system-ui,sans-serif}
+body::before,body::after{content:"";position:fixed;width:75vmax;height:75vmax;border-radius:50%;filter:blur(95px);z-index:0;pointer-events:none}
+body::before{background:var(--blue);opacity:.38;top:-38vmax;right:-32vmax}body::after{background:var(--red);opacity:.3;bottom:-40vmax;left:-32vmax}
+button{font-family:inherit;color:inherit;border:0;cursor:pointer}input{font-family:inherit}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;z-index:1;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px)}
+.screen.active{display:flex;animation:in .3s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.btn{width:100%;padding:16px;border-radius:16px;font-size:18px;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 8px 24px rgba(47,107,255,.35);transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.97)}.btn.red{background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 8px 24px rgba(255,59,78,.35)}
+.btn.ghost{background:var(--card);border:1px solid var(--line);box-shadow:none}.btn[disabled]{opacity:.4;pointer-events:none}.gap{height:12px}.spacer{flex:1;min-height:8px}
+.hero{text-align:center;padding:6px 0 16px}.logo{width:96px;height:96px;margin:0 auto 12px;border-radius:28px;padding:13px;background:#f4f6ff;display:grid;grid-template-columns:1fr 1fr;gap:7px;box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 0 4px rgba(255,255,255,.08)}.logo i{border-radius:50%;display:block}
+.title{margin:0;font-size:44px;font-weight:900}.title .r{color:var(--red);text-shadow:0 0 24px rgba(255,59,78,.55)}.title .b{color:#6f9bff;text-shadow:0 0 24px rgba(47,107,255,.6)}
+.tag{display:inline-block;margin:12px 0 0;padding:8px 20px;border-radius:30px;background:linear-gradient(135deg,var(--red),#ff7a2f);font-weight:800;font-size:17px;box-shadow:0 6px 18px rgba(255,59,78,.35)}
+.lbl{font-size:15px;color:var(--muted);margin:6px 4px 12px;font-weight:700}
+.cards{display:flex;flex-direction:column;gap:14px}.card{border-radius:22px;padding:22px;text-align:center;font-size:48px;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.card b{font-size:22px}.card small{font-size:14px;opacity:.85}.card:active{transform:scale(.97)}
+.card.c1{background:linear-gradient(135deg,rgba(47,107,255,.55),rgba(27,63,184,.4))}.card.c2{background:linear-gradient(135deg,rgba(255,59,78,.5),rgba(196,22,42,.35))}
+.seat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}.seathead{display:flex;align-items:center;gap:10px}
+.dot{width:22px;height:22px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.85)}.seathead b{font-size:16px;min-width:56px}
+.seg{display:flex;gap:4px;margin-inline-start:auto;background:rgba(0,0,0,.28);border-radius:12px;padding:3px}
+.seg button{padding:8px 9px;border-radius:9px;background:none;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}.seg button.on{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff}.seg button.on.off{background:rgba(255,255,255,.14)}
+.seat input{width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:#fff;font-size:16px;outline:none}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:6px}.back{width:44px;height:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:22px;flex:none}.top h2{margin:0;font-size:22px;font-weight:900;flex:1;text-align:center}
+.tg{text-align:center;color:var(--gold);font-size:13px;font-weight:700;margin-bottom:8px}
+.score{display:flex;gap:8px;margin-bottom:10px}.sc{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding:7px 9px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;opacity:.7;transition:.2s}
+.sc .r1{display:flex;align-items:center;gap:6px}.sc .dot{width:14px;height:14px;border-width:1.5px}.sc .n{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sc b{color:var(--muted);margin-inline-start:auto}
+.sc.cur{opacity:1;background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.55);box-shadow:0 0 18px rgba(255,255,255,.18)}
+.boardwrap{width:min(100%,max(260px,calc(100vh - 320px)));margin:0 auto;aspect-ratio:1;direction:ltr;border-radius:16px;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.55),0 0 0 3px rgba(255,255,255,.1)}.boardwrap svg{display:block;width:100%;height:100%}
+.pc{transition:transform .16s ease-out}.pc .pin{transition:transform .16s ease-out}.pc .ring{fill:none;stroke:#fff;stroke-width:.1;opacity:0}.pc.sel{cursor:pointer}.pc.sel .ring{opacity:1;animation:pulse .8s infinite}@keyframes pulse{50%{opacity:.2}}.mk{cursor:pointer;animation:pulse 1s infinite}
+.ctl{margin-top:12px}.msg{margin-top:10px;min-height:44px;text-align:center;font-size:16px;font-weight:700;color:#dbe5ff;line-height:1.5}
+.overlay{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,6,20,.82);backdrop-filter:blur(4px)}.overlay.show{display:flex}
+.modal{width:100%;max-width:400px;background:#0e1735;border:1px solid var(--line);border-radius:24px;padding:22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:popn .35s cubic-bezier(.2,1.4,.4,1)}@keyframes popn{from{transform:scale(.8);opacity:0}}
+.modal h3{margin:0 0 14px;font-size:24px}.trophy{font-size:72px}.wintxt{font-size:26px;font-weight:900;margin:6px 0 20px}.wintxt span{display:block;margin-top:6px}
+.bd{display:inline-block;padding:4px 16px;border-radius:20px;font-weight:800;font-size:15px}.lv{margin:10px 0;font-size:14px;color:var(--gold);font-weight:700}
+.qq{font-size:24px;font-weight:800;margin:14px 0;line-height:1.5}.tb{height:8px;background:rgba(255,255,255,.14);border-radius:6px;overflow:hidden;margin-bottom:14px}.tb i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#1fc46b,#ffc83d,#ff3b4e)}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ops button{padding:14px 8px;border-radius:16px;font-size:18px;font-weight:800;display:flex;flex-direction:column;gap:4px;box-shadow:0 5px 0 rgba(0,0,0,.35)}.ops em{font-style:normal;font-size:13px;opacity:.8}
+.ops button:nth-child(1){background:#2f6bff}.ops button:nth-child(2){background:#ff3b4e}.ops button:nth-child(3){background:#1fa95b}.ops button:nth-child(4){background:#ffc83d;color:#2a1a00}
+</style></head><body>
+<section class="screen active" id="home"><div class="hero"><div class="logo"><i style="background:#ff3b4e"></i><i style="background:#1fc46b"></i><i style="background:#2f6bff"></i><i style="background:#ffc83d"></i></div><h1 class="title"><span class="r">لودو</span> <span class="b">الجمعة</span></h1><div class="tag">العب بعقلك مش بالزهر</div></div><div class="spacer"></div><button class="btn red" id="playNow">▶ العب الآن</button></section>
+<section class="screen" id="mode"><div class="top"><button class="back" id="b1">›</button><h2>نوع الأسئلة</h2><span style="width:44px"></span></div><div class="cards"><div class="card c1" data-m="g">🧠<b>أسئلة عامة</b><small>طبخ • جغرافيا • تاريخ • حيوانات • بحار</small></div><div class="card c2" data-m="m">🔢<b>أسئلة رياضية</b><small>جمع • طرح • ضرب — وكل ثانية بتفرق</small></div></div></section>
+<section class="screen" id="setup"><div class="top"><button class="back" id="b2">›</button><h2>مين هيلعب؟</h2><span style="width:44px"></span></div><div class="lbl">اختار اللاعبين وأماكنهم (اتنين على الأقل)</div><div id="seats"></div><div class="spacer"></div><button class="btn red" id="startBtn">ابدأ اللعب 🎮</button></section>
+<section class="screen" id="game"><div class="top"><button class="back" id="quitBtn">›</button><h2>لودو الجمعة</h2><button class="back" id="soundBtn">🔊</button></div><div class="tg">العب بعقلك مش بالزهر</div><div class="score" id="score"></div><div class="boardwrap"><svg id="board" viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg"></svg></div><div class="ctl"><button class="btn" id="askBtn">🎯 اسألني</button></div><div class="msg" id="msg"></div></section>
+<div class="overlay" id="qm"><div class="modal" id="qbox"></div></div>
+<div class="overlay" id="confirm"><div class="modal"><h3>تخرج من اللعبة؟</h3><button class="btn red" id="quitYes">أيوه، اخرج</button><div class="gap"></div><button class="btn ghost" id="quitNo">كمّل لعب</button></div></div>
+<div class="overlay" id="win"><div class="modal"><div class="trophy">🏆</div><div class="wintxt" id="winTxt"></div><button class="btn red" id="againBtn">لعب تاني 🔁</button><div class="gap"></div><button class="btn ghost" id="winHome">القائمة الرئيسية</button></div></div>
+<script>
+(function(){'use strict';
+const COLORS=[{name:'الأحمر',hex:'#ff3b4e',dark:'#b3121f',tint:'#ffd6da'},{name:'الأخضر',hex:'#1fc46b',dark:'#0e7d42',tint:'#cff5df'},{name:'الأصفر',hex:'#ffc83d',dark:'#b58500',tint:'#fff0c2'},{name:'الأزرق',hex:'#2f6bff',dark:'#1b3fb8',tint:'#d2deff'}];
+const START=[0,13,26,39],SAFE={0:1,13:1,26:1,39:1,8:1,21:1,34:1,47:1},DONE=56;
+const TRACK=(function(){const p=[],add=(c,r)=>p.push([c,r]);let i;
+for(i=1;i<=5;i++)add(i,6);for(i=5;i>=0;i--)add(6,i);add(7,0);add(8,0);for(i=1;i<=5;i++)add(8,i);for(i=9;i<=14;i++)add(i,6);add(14,7);add(14,8);for(i=13;i>=9;i--)add(i,8);for(i=9;i<=14;i++)add(8,i);add(7,14);add(6,14);for(i=13;i>=9;i--)add(6,i);for(i=5;i>=0;i--)add(i,8);add(0,7);add(0,6);return p})();
+const HOME=[[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,1],[7,2],[7,3],[7,4],[7,5]],[[13,7],[12,7],[11,7],[10,7],[9,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]]];
+const BASE=[[[2,2],[4,2],[2,4],[4,4]],[[11,2],[13,2],[11,4],[13,4]],[[11,11],[13,11],[11,13],[13,13]],[[2,11],[4,11],[2,13],[4,13]]];
+function finSpot(c,k){const a=6.85+.43*k;return c===0?[6.45,a]:c===1?[a,6.45]:c===2?[8.55,a]:[a,8.55]}
+function xy(c,k,rel){if(rel<0)return BASE[c][k];if(rel<=50){const t=TRACK[(START[c]+rel)%52];return[t[0]+.5,t[1]+.5]}if(rel<=55){const h=HOME[c][rel-51];return[h[0]+.5,h[1]+.5]}return finSpot(c,k)}
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',R=n=>Math.floor(Math.random()*n),sh=a=>a.sort(()=>Math.random()-.5);
+function sv(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const clear=e=>{while(e.firstChild)e.removeChild(e.firstChild)};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function star(cx,cy,r1,r2){const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?r2:r1;p.push((cx+r*Math.cos(a)).toFixed(3)+','+(cy+r*Math.sin(a)).toFixed(3))}return p.join(' ')}
+let muted=store.get('lj_mute',false),AC=null;
+function tone(f,d,ty,v){if(muted)return;try{const C=window.AudioContext||window.webkitAudioContext;AC=AC||new C();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type=ty||'sine';o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v||.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.02)}catch(e){}}
+const Q={2:`عاصمة مصر؟|القاهرة|الإسكندرية|الجيزة
+أكبر حيوان في العالم؟|الحوت الأزرق|الفيل|الزرافة
+المكون الأساسي للعيش؟|الدقيق|السكر|الملح
+كم لون في قوس قزح؟|7|5|9
+ملك الغابة؟|الأسد|النمر|الدب
+النهر الذي يمر بمصر؟|النيل|دجلة|الراين
+الكوكب الأحمر؟|المريخ|الزهرة|زحل
+الحيوان الذي يعطينا الصوف؟|الخروف|البقرة|الحصان
+أي هذه طبق مصري شهير؟|كشري|سوشي|باييا
+صغير الكلب يسمى؟|جرو|مهر|حمل
+البحر شرق مصر؟|الأحمر|الأسود|البلطيق
+أي هذه سمكة؟|التونة|الدلفين|الحوت
+فاكهة صفراء مقوسة؟|الموز|التفاح|العنب
+عدد أيام الأسبوع؟|7|6|8
+أين تعيش الأسماك؟|الماء|الصحراء|الجبل
+أي هذه من الخضروات؟|الجزر|الموز|التفاح|البرتقال
+الحيوان الذي يقول مواء؟|القط|الكلب|البقرة|الخروف
+أي هذا مشروب ساخن؟|الشاي|العصير المثلج|الليمون المثلج|الماء المثلج
+الفاكهة البرتقالية؟|البرتقال|الموز|العنب الأخضر|الخيار
+ماذا نصنع من الحليب؟|الجبن|الخبز|الأرز|السكر
+أين يعيش الدب القطبي؟|القطب الشمالي|الصحراء|الغابة الاستوائية|السافانا
+كم عدد أرجل العنكبوت؟|8|6|4|10
+أي حيوان له خرطوم؟|الفيل|الأسد|الحصان|القرد
+الحيوان الذي يتنفس بالخياشيم؟|السمكة|القطة|الدجاجة|الأرنب
+أي هذه من الفواكه؟|الفراولة|البطاطس|الجزر|الثوم
+عاصمة السعودية؟|الرياض|جدة|مكة|الدمام
+عاصمة فرنسا؟|باريس|ليون|مرسيليا|نيس
+أكبر قارة في العالم؟|آسيا|أفريقيا|أوروبا|أستراليا
+أي هذه سمكة فعلاً؟|السلمون|الدلفين|الحوت|الفقمة
+الحيوان الذي يعطينا العسل؟|النحلة|الفراشة|الذبابة|النملة
+من أي نبات تصنع المكرونة؟|القمح|الأرز|الذرة|الشعير
+كم شهراً في السنة؟|12|10|11|13
+لون الموز الناضج؟|أصفر|أزرق|بنفسجي|أسود
+حيوان يطير ليلاً ويعيش في الكهوف؟|الخفاش|الحمامة|العصفور|الدجاجة
+طائر لا يطير؟|النعامة|الصقر|الحمامة|العصفور
+بلد عاصمته القاهرة؟|مصر|السودان|ليبيا|الأردن
+أي نهر يمر في السودان ومصر؟|النيل|الفرات|الدانوب|الراين
+في أي مدينة توجد أهرامات الجيزة؟|الجيزة|الأقصر|الإسكندرية|أسوان
+سفينة الصحراء؟|الجمل|الحصان|الحمار|الفيل
+أي حيوان يعيش في البحر؟|الحوت|الأسد|الجمل|الحصان
+ما الذي يعطينا الضوء نهاراً؟|الشمس|القمر|النجوم|المصباح
+أي فصل يكون أبرد؟|الشتاء|الصيف|الربيع|الخريف
+أي حيوان يضع بيضاً؟|الدجاجة|القطة|البقرة|الكلبة
+أي هذه من التوابل؟|الفلفل الأسود|السكر|الدقيق|الأرز
+صغير الدجاجة؟|الكتكوت|الجرو|المهر|الحمل
+أكبر كواكب المجموعة الشمسية؟|المشتري|الأرض|المريخ|الزهرة
+الكوكب الذي نعيش عليه؟|الأرض|المريخ|القمر|الشمس
+أي هذه تنمو تحت الأرض؟|البطاطس|التفاح|البرتقال|الموز
+ماذا تحتاج النباتات لتنمو؟|الماء والشمس|الحديد|الزجاج|البلاستيك
+حيوان بحري ذكي يقفز؟|الدلفين|القرش|الحبار|السلطعون
+أي حيوان يعطينا اللبن؟|البقرة|الدجاجة|السمكة|النعامة
+بلد الأهرامات؟|مصر|اليابان|البرازيل|كندا
+ماذا نأخذ من الدجاجة؟|البيض|العسل|الحليب|الجبن
+كم لون في إشارة المرور؟|3|2|4|5`,4:`عاصمة اليابان؟|طوكيو|بكين|سيول
+من بنى الهرم الأكبر؟|خوفو|رمسيس الثاني|توت عنخ آمون
+أسرع حيوان بري؟|الفهد|الأسد|الحصان
+أكبر محيط؟|الهادئ|الأطلسي|الهندي
+الدولة صاحبة برج إيفل؟|فرنسا|إيطاليا|إسبانيا
+الغاز الذي تمتصه النباتات؟|ثاني أكسيد الكربون|الأكسجين|النيتروجين
+طبق إيطالي من العجين والجبن والطماطم؟|البيتزا|الكبة|الدولمة
+كم قلب للأخطبوط؟|3|1|2
+أعلى جبل في العالم؟|إيفرست|كليمنجارو|الألب
+البرازيل تقع في قارة؟|أمريكا الجنوبية|أفريقيا|آسيا
+أول من وطئ القمر؟|نيل أرمسترونج|يوري غاغارين|باز ألدرين
+أغلى توابل في العالم؟|الزعفران|الكمون|الفلفل
+حيوان ينام واقفًا؟|الحصان|القط|الأرنب
+قائد معركة حطين؟|صلاح الدين|قطز|طارق بن زياد
+أكبر صحراء حارة؟|الصحراء الكبرى|صحراء جوبي|صحراء النقب
+عاصمة تركيا؟|أنقرة|إسطنبول|إزمير|بورصة
+عاصمة المغرب؟|الرباط|الدار البيضاء|مراكش|فاس
+عاصمة ألمانيا؟|برلين|ميونخ|هامبورغ|فرانكفورت
+عاصمة كندا؟|أوتاوا|تورنتو|مونتريال|فانكوفر
+عاصمة الإمارات؟|أبوظبي|دبي|الشارقة|العين
+نهر يصب في المتوسط من أفريقيا؟|النيل|الأمازون|الكونغو|النيجر
+أكبر جزيرة في العالم؟|غرينلاند|مدغشقر|بورنيو|أيسلندا
+أصغر قارة؟|أستراليا|أوروبا|أنتاركتيكا|أمريكا الجنوبية
+بلد الكنغر؟|أستراليا|كندا|البرازيل|الهند
+بلد يشتهر بالسوشي؟|اليابان|إيطاليا|المكسيك|المغرب
+أصل البيتزا؟|إيطاليا|فرنسا|اليونان|إسبانيا
+بلد يشتهر بالكسكسي؟|المغرب|اليابان|النرويج|الأرجنتين
+المكون الأساسي للحمص؟|الحمص|الفول|العدس|الأرز
+أي هذه تُصنع من الطحينة؟|حلاوة طحينية|الكشري|الفول|المكرونة
+مكون القهوة؟|حبوب البن|الشاي|الكاكاو|القمح
+ثمرة النخيل؟|التمر|الزيتون|التين|العنب
+حيوان يأكل النباتات فقط؟|الجاموس|الأسد|الذئب|النمر
+سمكة تنتفخ عند الخطر؟|السمكة المنتفخة|الحوت|القرش|الدلفين
+ثاني أكبر قارة مساحة؟|أفريقيا|أوروبا|أستراليا|أمريكا الجنوبية
+مخترع المصباح الكهربائي المشهور؟|إديسون|نيوتن|أينشتاين|باستور
+أول خليفة للمسلمين؟|أبو بكر الصديق|عمر بن الخطاب|عثمان بن عفان|علي بن أبي طالب
+فاتح القسطنطينية؟|محمد الفاتح|صلاح الدين|عثمان الأول|سليمان القانوني
+فاتح مصر؟|عمرو بن العاص|خالد بن الوليد|طارق بن زياد|سعد بن أبي وقاص
+فاتح الأندلس؟|طارق بن زياد|موسى بن نصير|عقبة بن نافع|صلاح الدين
+فرعونة ارتدت لحية مستعارة؟|حتشبسوت|نفرتيتي|كليوباترا|نفرتاري
+في أي محافظة معبد أبو سمبل؟|أسوان|الأقصر|القاهرة|الإسكندرية
+مكتشف مقبرة توت عنخ آمون؟|هوارد كارتر|شامبليون|نابليون|ماسبيرو
+حضارة بنت الكولوسيوم؟|الرومانية|اليونانية|الفرعونية|الفارسية
+أين تمثال الحرية؟|نيويورك|لندن|باريس|واشنطن
+أطول حيوان في العالم؟|الزرافة|الفيل|النعامة|الجمل
+حيوان يغيّر لونه؟|الحرباء|الأفعى|السلحفاة|الضفدع
+أسرع طائر؟|الصقر الجوال|النعامة|الببغاء|الحمامة
+من الثدييات البحرية؟|الحوت|القرش|التونة|الأخطبوط
+حيوان يأكل البامبو؟|الباندا|الدب البني|الكوالا|الكنغر
+شجرة تعتمد عليها دودة القز؟|التوت|القمح|الورد|القطن
+الغاز الذي نتنفسه؟|الأكسجين|الهيدروجين|الهيليوم|الميثان
+كوكب له حلقات شهيرة؟|زحل|المريخ|الزهرة|عطارد
+سبب المد والجزر؟|جاذبية القمر|الرياح|الأمطار|الغيوم
+مبنى برج بيزا المائل في؟|إيطاليا|فرنسا|إسبانيا|ألمانيا`,6:`عاصمة أستراليا؟|كانبرا|سيدني|ملبورن
+من فك رموز حجر رشيد؟|شامبليون|هوارد كارتر|نابليون
+أعمق نقطة في المحيطات؟|خندق ماريانا|خليج المكسيك|بحر البلطيق
+سنة معركة عين جالوت؟|1260|1187|1517
+حيوان لا يستطيع القفز؟|الفيل|الكنغر|الضفدع
+أكبر دولة مساحة؟|روسيا|كندا|الصين
+طبق إسباني من الأرز والمأكولات البحرية؟|باييا|ريزوتو|بيلاف
+بلد الكيمتشي؟|كوريا|اليابان|الصين
+حيوان ثديي يبيض؟|خلد الماء|الخفاش|الدلفين
+عاصمة على نهر التايمز؟|لندن|باريس|روما
+مؤسس الدولة العثمانية؟|عثمان الأول|محمد الفاتح|سليم الأول
+أقدم حضارة في بلاد الرافدين؟|السومرية|الفرعونية|الفينيقية
+أكثر غاز في الغلاف الجوي؟|النيتروجين|الأكسجين|الأرجون
+أكبر الشعاب المرجانية؟|الحاجز المرجاني العظيم|شعاب البحر الأحمر|شعاب المالديف
+مضيق بين أفريقيا وأوروبا؟|جبل طارق|البوسفور|هرمز
+عاصمة كازاخستان؟|أستانا|ألماتي|طشقند|بيشكك
+عاصمة البرازيل؟|برازيليا|ريو دي جانيرو|ساو باولو|سلفادور
+عاصمة نيجيريا؟|أبوجا|لاغوس|كانو|إبادان
+عاصمة سويسرا؟|برن|زيورخ|جنيف|بازل
+عاصمة نيوزيلندا؟|ويلينغتون|أوكلاند|كرايستشيرش|هاميلتون
+أعلى سلسلة جبال؟|الهيمالايا|الألب|الأنديز|الروكي
+أكبر بحيرة عذبة مساحة؟|سوبريور|فيكتوريا|بايكال|تنجانيقا
+مدينة على قارتي آسيا وأوروبا؟|إسطنبول|أنقرة|أثينا|دمشق
+أصغر دولة مساحة؟|الفاتيكان|موناكو|مالطا|ليختنشتاين
+بحر بلا ساحل؟|سراغوسو|الأحمر|قزوين|الأسود
+أكبر بحيرة مالحة؟|قزوين|الميت|فيكتوريا|سوبريور
+معركة هُزم فيها نابليون نهائياً؟|واترلو|أوسترليتز|فاغرام|ليبزيغ
+قائد القادسية؟|سعد بن أبي وقاص|خالد بن الوليد|عمرو بن العاص|أبو عبيدة
+سنة فتح القسطنطينية؟|1453|1492|1517|1299
+أول رئيس لمصر؟|محمد نجيب|جمال عبد الناصر|أنور السادات|حسني مبارك
+مؤسس القاهرة الفاطمية؟|جوهر الصقلي|عمرو بن العاص|صلاح الدين|أحمد بن طولون
+الأهرامات بُنيت في؟|الدولة القديمة|الدولة الحديثة|العصر الروماني|العصر البطلمي
+بداية الحرب العالمية الأولى؟|1914|1939|1905|1920
+نهاية الحرب العالمية الثانية؟|1945|1918|1950|1939
+وصل الهند بحراً عام 1498؟|فاسكو دا غاما|ماجلان|كولومبوس|ماركو بولو
+أكبر سمكة؟|القرش الحوتي|الحوت الأزرق|القرش الأبيض|الصابر
+عدد أذرع نجم البحر الشائع؟|5|4|6|8
+حيوان يستخدم الحبر للدفاع؟|الحبار|الدلفين|القرش|الحوت
+أكبر سلحفاة بحرية؟|الجلدية|الخضراء|الصقرية|الزيتونية
+أين يعيش البطريق؟|نصف الكرة الجنوبي|القطب الشمالي|الصحراء|الغابات الاستوائية
+أسرع سمكة؟|أبو شراع|التونة|القرش الأبيض|السلمون
+حيوان ينتج الحرير؟|دودة القز|النحلة|الذبابة|الخنفساء
+مصدر الزعفران؟|زهرة الكروكس|الورد|الفلفل|النخيل
+الفانيليا تُستخرج من؟|الأوركيد|الكاكاو|القرفة|الزنجبيل
+أصل الكاكاو؟|أمريكا الوسطى والجنوبية|آسيا|أوروبا|أستراليا
+طبق ياباني من الأرز والسمك؟|السوشي|التمبورا|الرامن|الميسو
+طبق إيطالي من الأرز؟|الريزوتو|اللازانيا|الرافيولي|البروشيتا
+مكون الجواكامولي؟|الأفوكادو|الطماطم|الخيار|الزيتون
+التبولة أصلها من؟|بلاد الشام|اليابان|المكسيك|الهند
+الكاكاو يُزرع في مناخ؟|استوائي|قطبي|صحراوي|جاف
+أكبر غابة مطيرة؟|الأمازون|الكونغو|التايغا|سيبيريا
+أبرد قارة؟|أنتاركتيكا|آسيا|أوروبا|أمريكا الشمالية
+أكثر غاز في الشمس؟|الهيدروجين|الأكسجين|النيتروجين|الكربون
+الزلازل تقاس بمقياس؟|ريختر|بوفورت|كلفن|مورس
+جزر المالديف في؟|المحيط الهندي|المحيط الأطلسي|المحيط الهادئ|المتوسط`};
+for(const k in Q)Q[k]=Q[k].split('\n').map(l=>l.split('|'));
+let e=0;const E="أسوان|القرش|الزيت|12|الفيل|الأمازون|عطارد|الدجاجة|بيتزا|فرخ|المتوسط|الأخطبوط|الفراولة|5|الغابة|بانكوك|أحمس|الذئب|المتجمد الشمالي|ألمانيا|الهيدروجين|الفلافل|4|فوجي|أوروبا|كولومبوس|القرفة|الدب|محمد الفاتح|صحراء كالاهاري|بيرث|هيرودوت|البحر الأحمر|1099|الأرنب|أمريكا|الكبسة|تايلاند|الحوت|برلين|صلاح الدين|الرومانية|ثاني أكسيد الكربون|شعاب الكاريبي|باب المندب".split('|');for(const k of [2,4,6])Q[k].slice(0,15).forEach(x=>x.push(E[e++]));
+const used=new Set();
+function mathq(){for(;;){const l=R(3),o=R(3);let a,b,r,s;
+if(o==2){a=[2,3,11][l]+R([4,10,20][l]);b=[2,3,3][l]+R([5,10,8][l]);r=a*b;s=a+' × '+b}
+else{a=[10,50,300][l]+R([20,100,900][l]);b=1+R([15,90,800][l]);if(o&&b>a)[a,b]=[b,a];r=o?a-b:a+b;s=a+(o?' − ':' + ')+b}
+if(used.has(s))continue;used.add(s);const d=new Set([r]);while(d.size<4){const x=r+R(21)-10;if(x>=0)d.add(x)}
+const o4=sh([...d]).map(String);return{q:'<span dir=ltr>'+s+' = ؟</span>',o:o4,a:o4.indexOf(String(r))}}}
+function mkq(k){if(k=='m')return mathq();let pool=Q[k].filter(x=>!used.has(x[0]));if(!pool.length){Q[k].forEach(x=>used.delete(x[0]));pool=Q[k]}
+const x=pool[R(pool.length)];used.add(x[0]);const o=sh(x.slice(1));return{q:x[0],o,a:o.indexOf(x[1])}}
+const mv=t=>t<=2?6:t<=4?5:t<=6?4:t<=8?3:t<=10?2:t<=12?1:0;
+let MODE='g',cfg=store.get('lj_cfg',null);
+if(!Array.isArray(cfg)||cfg.length!==4)cfg=[{mode:'human',name:'لاعب 1'},{mode:'off',name:'لاعب 2'},{mode:'ai',name:''},{mode:'off',name:'لاعب 4'}];
+const save=()=>store.set('lj_cfg',cfg);
+function renderSeats(){const box=$('seats');clear(box);COLORS.forEach((col,c)=>{const s=cfg[c],card=el('div','seat'),head=el('div','seathead'),dot=el('span','dot');dot.style.background=col.hex;head.appendChild(dot);head.appendChild(el('b',null,col.name));
+const seg=el('div','seg');[['human','👤 لاعب'],['ai','🤖 كمبيوتر'],['off','⛔ خارج']].forEach(o=>{const b=el('button',(s.mode===o[0]?'on ':'')+(o[0]==='off'?'off':''),o[1]);b.onclick=()=>{s.mode=o[0];save();renderSeats()};seg.appendChild(b)});
+head.appendChild(seg);card.appendChild(head);
+if(s.mode==='human'){const i=document.createElement('input');i.value=s.name||'';i.placeholder='اسم اللاعب';i.maxLength=14;i.oninput=()=>{s.name=i.value;save()};card.appendChild(i)}box.appendChild(card)})}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id))}
+let G=null,seq=0,pl=null,ml=null;
+const later=(fn,ms)=>{const id=G&&G.id;return setTimeout(()=>{if(!G||G.id!==id||G.over)return;fn()},ms)},cur=()=>G.seats[G.turn],say=t=>$('msg').textContent=t;
+function startGame(){const seats=[],aiN=cfg.filter(s=>s.mode==='ai').length,names={};let ai=0;
+cfg.forEach((s,c)=>{if(s.mode==='off')return;let n;if(s.mode==='ai'){ai++;n='كمبيوتر'+(aiN>1?' '+ai:'')}else{n=(s.name||'').trim()||COLORS[c].name;if(names[n])n+=' '+COLORS[c].name}names[n]=1;seats.push({c,name:n,ai:s.mode==='ai',pieces:[-1,-1,-1,-1],els:[]})});
+if(seats.length<2){alert('لازم لاعبين اتنين على الأقل');return}
+G={id:++seq,seats,turn:0,roll:0,phase:'ask',over:false,legal:[]};buildBoard();show('game');['win','confirm','qm'].forEach(i=>$(i).classList.remove('show'));$('soundBtn').textContent=muted?'🔇':'🔊';layout();
+const gid=G.id;setTimeout(()=>{if(G&&G.id===gid)G.seats.forEach(s=>s.els.forEach(p=>p.g.style.transition=''))},80);beginTurn()}
+function buildBoard(){const svg=$('board');clear(svg);sv('rect',{x:0,y:0,width:15,height:15,fill:'#f4f6ff'},svg);
+COLORS.forEach((col,c)=>{const ox=c===1||c===2?9:0,oy=c>=2?9:0;sv('rect',{x:ox,y:oy,width:6,height:6,fill:col.hex},svg);sv('rect',{x:ox+1,y:oy+1,width:4,height:4,rx:.55,fill:'#fff'},svg);BASE[c].forEach(b=>sv('circle',{cx:b[0],cy:b[1],r:.62,fill:col.tint,stroke:col.hex,'stroke-width':.09},svg))});
+TRACK.forEach((t,i)=>{const so=START.indexOf(i);sv('rect',{x:t[0],y:t[1],width:1,height:1,fill:so>=0?COLORS[so].hex:'#fff',stroke:'#c9d2f2','stroke-width':.05},svg);if(SAFE[i])sv('polygon',{points:star(t[0]+.5,t[1]+.5,.34,.15),fill:so>=0?'#fff':'#9aa7d6'},svg)});
+HOME.forEach((h,c)=>h.forEach(x=>sv('rect',{x:x[0],y:x[1],width:1,height:1,fill:COLORS[c].hex,'fill-opacity':.78,stroke:'#c9d2f2','stroke-width':.05},svg)));
+['6,6 6,9 7.5,7.5','6,6 9,6 7.5,7.5','9,6 9,9 7.5,7.5','6,9 9,9 7.5,7.5'].forEach((p,i)=>sv('polygon',{points:p,fill:COLORS[i].hex},svg));
+ml=sv('g',{},svg);pl=sv('g',{},svg);
+G.seats.forEach((st,si)=>{const col=COLORS[st.c];for(let k=0;k<4;k++){const g=sv('g',{'class':'pc'},pl);g.style.transition='none';sv('circle',{r:.6,fill:'transparent'},g);const inner=sv('g',{'class':'pin'},g);
+sv('circle',{cx:0,cy:.05,r:.4,fill:'#000','fill-opacity':.28},inner);sv('circle',{'class':'ring',r:.52},inner);sv('circle',{r:.38,fill:col.hex,stroke:col.dark,'stroke-width':.07},inner);sv('circle',{r:.24,fill:'none',stroke:'#fff','stroke-width':.06,'stroke-opacity':.8},inner);sv('circle',{cx:-.1,cy:-.12,r:.08,fill:'#fff','fill-opacity':.7},inner);
+g.onclick=()=>choose(si,k);st.els[k]={g,inner}}})}
+const OFFS=[[-.2,-.2],[.2,-.2],[-.2,.2],[.2,.2]];
+function layout(){const gr={};G.seats.forEach((st,si)=>st.pieces.forEach((rel,k)=>{const p=xy(st.c,k,rel),key=rel<0||rel>=DONE?'u'+si+'_'+k:p[0]+','+p[1];(gr[key]=gr[key]||[]).push({si,k,p})}));
+for(const key in gr){const a=gr[key],n=a.length;a.forEach((it,i)=>{const o=n>1?OFFS[i%4]:[0,0],e=G.seats[it.si].els[it.k];e.g.style.transform='translate('+(it.p[0]+o[0])+'px,'+(it.p[1]+o[1])+'px)';e.inner.style.transform='scale('+(n>1?.68:1)+')'})}}
+function legalMoves(st,v){const out=[],seen={};for(let k=0;k<4;k++){const r=st.pieces[k];if(seen[r])continue;if(r<0){if(v===6){seen[r]=1;out.push({k,from:-1,to:0})}}else if(r+v<=DONE){seen[r]=1;out.push({k,from:r,to:r+v})}}return out}
+function capturesAt(si,ab){let n=0;G.seats.forEach((o,oi)=>{if(oi!==si)o.pieces.forEach(r=>{if(r>=0&&r<=50&&(START[o.c]+r)%52===ab)n++})});return n}
+function danger(si,ab){for(let oi=0;oi<G.seats.length;oi++){if(oi===si)continue;const o=G.seats[oi];for(let k=0;k<4;k++){const r=o.pieces[k];if(r<0||r>50)continue;const d=(ab-((START[o.c]+r)%52)+52)%52;if(d>=1&&d<=6)return true}}return false}
+function renderScore(){const b=$('score');clear(b);G.seats.forEach((st,i)=>{const done=st.pieces.filter(r=>r===DONE).length,c=el('div','sc'+(i===G.turn?' cur':'')),d=el('span','dot');d.style.background=COLORS[st.c].hex;const r1=el('div','r1');r1.appendChild(d);r1.appendChild(el('b',null,done+'/4'));c.appendChild(r1);c.appendChild(el('span','n',st.name));b.appendChild(c)})}
+function renderTurn(){const st=cur(),col=COLORS[st.c],b=$('askBtn');b.style.background='linear-gradient(135deg,'+col.hex+','+col.dark+')';b.style.boxShadow='0 8px 24px '+col.hex+'55';b.disabled=!(G.phase==='ask'&&!st.ai)}
+function clearSel(){clear(ml);G.seats.forEach(s=>s.els.forEach(p=>p.g.setAttribute('class','pc')));G.legal=[]}
+function beginTurn(){G.phase='ask';G.roll=0;clearSel();renderScore();renderTurn();const st=cur();say(st.ai?'🤖 '+st.name+' بيفكر...':'دورك يا '+st.name+' — اضغط "اسألني"');if(st.ai)later(askNow,850)}
+function nextTurn(extra){if(!extra)G.turn=(G.turn+1)%G.seats.length;beginTurn()}
+function askNow(){if(!G||G.over||G.phase!=='ask')return;ask(MODE==='m'?'m':R(100)<40?2:R(100)<58?4:6)}
+function ask(k){const st=cur(),id=G.id;G.phase='asking';renderTurn();const q=mkq(k),t0=Date.now(),box=$('qbox');let done=0,iv=null,tf=null;clear(box);
+const bd=el('span','bd',st.name);bd.style.background=COLORS[st.c].hex;if(st.c===2)bd.style.color='#2a1a00';box.appendChild(bd);
+box.appendChild(el('div','lv',k==='m'?'⚡ كل ما تجاوب أسرع تتحرك أكتر':k===2?'😊 سهل • حركتين':k===4?'🔥 صعب • ٤ حركات':'💀 أصعب • ٦ حركات'));
+const qq=el('div','qq');qq.innerHTML=q.q;box.appendChild(qq);if(k==='m'){const tb=el('div','tb');tf=el('i');tb.appendChild(tf);box.appendChild(tb)}
+const ops=el('div','ops');box.appendChild(ops);
+const fin=(i,t)=>{if(done||!G||G.id!==id||G.over)return;done=1;clearInterval(iv);const ok=i===q.a,n=ok?(k==='m'?mv(t):k):0;clear(box);
+box.appendChild(el('h3',null,ok?'✅ إجابة صح!':i<0?'⏰ الوقت خلص':'❌ إجابة غلط'));if(!ok)box.appendChild(el('p',null,'الصح: '+q.o[q.a]));box.appendChild(el('p',null,n?st.name+' يتحرك '+n+(n>2&&n<11?' حركات':' حركة'):'مفيش حركة المرة دي'));
+tone(ok?700:200,.25,ok?'triangle':'sawtooth',.2);setTimeout(()=>{if(!G||G.id!==id||G.over)return;$('qm').classList.remove('show');afterAsk(n)},1500)};
+q.o.forEach((o,i)=>{const b=el('button');b.appendChild(el('em',null,'أبجد'[i]));b.appendChild(document.createTextNode(o));if(!st.ai)b.onclick=()=>fin(i,(Date.now()-t0)/1e3);ops.appendChild(b)});
+$('qm').classList.add('show');
+if(!st.ai){if(k==='m')iv=setInterval(()=>{const s=(Date.now()-t0)/1e3;if(s>=12)fin(-1,13);else tf.style.width=(100-s/.12)+'%'},100)}
+else{const ok=R(100)<70;setTimeout(()=>fin(ok?q.a:(q.a+1+R(3))%4,2+R(10)),1800)}}
+function afterAsk(n){const st=cur();if(!n){nextTurn(false);return}G.roll=n;const legal=legalMoves(st,n);
+if(!legal.length){say('مفيش حركة ممكنة بـ '+n);later(()=>nextTurn(false),1200);return}
+if(st.ai){const m=aiPick(G.turn,legal);G.phase='moving';say('🤖 '+st.name+' بيتحرك '+n);later(()=>doMove(G.turn,m.k,n),700)}
+else if(legal.length===1){G.phase='moving';later(()=>doMove(G.turn,legal[0].k,n),450)}
+else{G.phase='pick';G.legal=legal;const fr={};legal.forEach(m=>fr[m.from]=1);st.pieces.forEach((r,k)=>{if(fr[r])st.els[k].g.setAttribute('class','pc sel')});const col=COLORS[st.c];
+legal.forEach(m=>{const p=xy(st.c,m.k,m.to),mk=sv('circle',{'class':'mk',cx:p[0],cy:p[1],r:.4,fill:col.hex,'fill-opacity':.3,stroke:col.dark,'stroke-width':.09,'stroke-dasharray':'.18 .14'},ml);mk.onclick=()=>pickMove(m)});
+say('اختار القطعة اللي هتحركها '+n+' 👆')}renderTurn()}
+function choose(si,k){if(!G||G.over||G.phase!=='pick'||si!==G.turn||cur().ai)return;const rel=G.seats[si].pieces[k];let m=null;G.legal.forEach(x=>{if(x.from===rel)m=x});if(m)pickMove(m)}
+function pickMove(m){if(!G||G.over||G.phase!=='pick')return;G.phase='moving';clearSel();renderTurn();doMove(G.turn,m.k,G.roll)}
+function doMove(si,k,v){const st=G.seats[si],from=st.pieces[k],to=from<0?0:from+v;G.phase='moving';if(from<0){st.pieces[k]=0;layout();tone(660,.12,'triangle',.2)}
+(function step(){if(st.pieces[k]<to){st.pieces[k]++;layout();tone(420+st.pieces[k]*4,.06,'sine',.12);later(step,150)}else later(()=>afterMove(si,k),from<0?300:120)})()}
+function afterMove(si,k){const st=G.seats[si],rel=st.pieces[k],who=[];let cap=0;
+if(rel<=50){const ab=(START[st.c]+rel)%52;if(!SAFE[ab])G.seats.forEach((o,oi)=>{if(oi!==si)o.pieces.forEach((r,k2)=>{if(r>=0&&r<=50&&(START[o.c]+r)%52===ab){o.pieces[k2]=-1;cap++;if(who.indexOf(o.name)<0)who.push(o.name)}})})}
+layout();renderScore();
+if(cap){tone(200,.3,'sawtooth',.18);say('💥 '+st.name+' أكل '+(cap>1?cap+' قطع':'قطعة')+' من '+who.join(' و '))}else if(rel===DONE){tone(880,.3,'triangle',.2);say('🏠 '+st.name+' دخّل قطعة البيت!')}
+if(st.pieces.every(r=>r===DONE)){later(()=>winGame(si),500);return}
+const extra=cap>0||rel===DONE;if(extra)later(()=>{say('حركة إضافية! 🎉');later(()=>nextTurn(true),700)},900);else later(()=>nextTurn(false),350)}
+function winGame(si){const st=G.seats[si];G.over=true;G.phase='over';const w=$('winTxt');clear(w);w.appendChild(document.createTextNode('الفايز'));const sp=el('span',null,st.name);sp.style.color=COLORS[st.c].hex;w.appendChild(sp);$('win').classList.add('show');[523,659,784,1046].forEach((n,i)=>setTimeout(()=>tone(n,.2,'triangle',.2),i*150))}
+function aiPick(si,legal){const st=G.seats[si];let best=legal[0],bs=-1e9;legal.forEach(m=>{let s=0;const to=m.to,from=m.from;if(to===DONE)s+=100;if(from<0)s+=45;if(from<=50&&to>=51)s+=35;
+if(to<=50){const ab=(START[st.c]+to)%52;if(SAFE[ab])s+=18;else{if(capturesAt(si,ab)>0)s+=85;if(danger(si,ab))s-=30}}
+if(from>=0&&from<=50){const af=(START[st.c]+from)%52;if(!SAFE[af]&&danger(si,af))s+=28}s+=to*.4+Math.random()*3;if(s>bs){bs=s;best=m}});return best}
+$('playNow').onclick=()=>show('mode');$('b1').onclick=()=>show('home');$('b2').onclick=()=>show('mode');
+document.querySelectorAll('.card').forEach(c=>c.onclick=()=>{MODE=c.dataset.m;renderSeats();show('setup')});
+$('startBtn').onclick=startGame;$('askBtn').onclick=askNow;$('quitBtn').onclick=()=>$('confirm').classList.add('show');$('quitNo').onclick=()=>$('confirm').classList.remove('show');
+function toHome(){if(G)G.over=true;['confirm','win','qm'].forEach(i=>$(i).classList.remove('show'));show('home')}
+$('quitYes').onclick=toHome;$('winHome').onclick=toHome;$('againBtn').onclick=startGame;
+$('soundBtn').onclick=function(){muted=!muted;store.set('lj_mute',muted);this.textContent=muted?'🔇':'🔊'};
+renderSeats();
+})();
+</script></body></html>
